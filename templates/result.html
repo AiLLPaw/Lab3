@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результат — Вариант 15</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+    <h1>Результат (размер клетки: {{ cell_percent }}%)</h1>
+    <p>
+        Нумерация клеток:
+        {% if show_numbers %}
+            <strong>включена</strong>
+        {% else %}
+            выключена
+        {% endif %}
+    </p>
+    <table>
+        <tr>
+            <th>Исходное изображение</th>
+            <th>Шахматное изображение</th>
+        </tr>
+        <tr>
+            <td><img src="{{ url_for('static', path=orig_image) }}" alt="Исходное изображение"></td>
+            <td><img src="{{ url_for('static', path=board_image) }}" alt="Шахматное изображение"></td>
+        </tr>
+        <tr>
+            <th>Распределение цветов (исходное)</th>
+            <th>Распределение цветов (новое)</th>
+        </tr>
+        <tr>
+            <td><img src="{{ url_for('static', path=orig_hist) }}" alt="Гистограмма исходного изображения"></td>
+            <td><img src="{{ url_for('static', path=board_hist) }}" alt="Гистограмма нового изображения"></td>
+        </tr>
+    </table>
+    <p>
+        <a href="/">← Вернуться на главную</a>
+    </p>
+</body>
+</html>
